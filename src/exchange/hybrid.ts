@@ -1,3 +1,5 @@
+import { inkCSS, gradient } from '../ink'
+import { isText } from '../dynamic/config'
 import { detectCycles } from '../dynamic/detect'
 import { textHTML, textRuntime } from '../dynamic/output'
 import { parse } from 'parse5'
@@ -150,6 +152,15 @@ export async function hybrid(p: Project) {
         ['radius', 'border-radius', 'px'],
       ] as const)
         if (Object.hasOwn(old, k) && n[k] !== old[k]) styles.push(`${prop}:${n[k]}${unit}`)
+      if (isText(n) && (n.size !== old.size || n.w !== old.w || n.h !== old.h)) {
+        styles.push('min-height:min-content', 'overflow-wrap:anywhere')
+        if (n.size !== old.size) styles.push(`line-height:${n.line}%`)
+      }
+      if (n.textFill) {
+        if (d?.enabled && !d.imported?.original)
+          styles.push('--ubb-ink:' + gradient(n.textFill), '--ubb-face:transparent')
+        else styles.push(...inkCSS(n.textFill).split(';'))
+      }
       if (n.opacity !== old.opacity) styles.push('opacity:' + n.opacity / 100)
       if (n.hidden !== old.hidden) styles.push(n.hidden ? 'display:none' : 'display:revert')
       if (n.x !== old.x || n.y !== old.y) styles.push(`translate:${n.x - old.x}px ${n.y - old.y}px`)

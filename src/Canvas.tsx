@@ -1,3 +1,4 @@
+import { textHeight } from './textFit'
 import { t } from './locales'
 import { confirmAction } from './ask'
 import { moveSection } from './geometry'
@@ -120,7 +121,10 @@ export function Canvas({ e, expand }: { e: Editor; expand?: () => void }) {
       marquee(board.current!, startX, startY, select)
       return
     }
-    const bounds = (ev.currentTarget.closest('.node') ?? ev.currentTarget).getBoundingClientRect(),
+    const element = ev.currentTarget.closest('.node') ?? ev.currentTarget
+    const actual = edge && isText(n) ? getComputedStyle(element) : null
+    const start = actual ? { w: parseFloat(actual.width) || n.w, h: parseFloat(actual.height) || n.h } : null
+    const bounds = element.getBoundingClientRect(),
       parent = locate(list, id)!,
       siblings = parent.list.filter((a) => !targets.includes(a.id)).map((a) => view(a, device))
     let last: typeof p | undefined
@@ -149,7 +153,7 @@ export function Canvas({ e, expand }: { e: Editor; expand?: () => void }) {
         if (edge === 'rotate') {
           const value = b.angle + angle(v.clientX, v.clientY) - angle(startX, startY)
           s = { angle: v.shiftKey ? Math.round(value / 15) * 15 : Math.round(value) }
-        } else if (edge) s = resize(b, edge, dx, dy)
+        } else if (edge) s = resize(start && b.id === id ? { ...b, ...start } : b, edge, dx, dy, textHeight)
         return s
       })
       last = doc
@@ -216,6 +220,7 @@ export function Canvas({ e, expand }: { e: Editor; expand?: () => void }) {
           <TextPlayer
             key={e.replay.id === n.id ? e.replay.token : n.id}
             demo={e.replay.id === n.id && n.dynamic.mode !== 'Auto'}
+            ink={n.textFill}
             data={n.dynamic}
             pin={active ? e.pin : undefined}
           />
@@ -226,8 +231,23 @@ export function Canvas({ e, expand }: { e: Editor; expand?: () => void }) {
         {active && !editable && (
           <div className="outline">
             {!n.locked &&
-              ['nw', 'ne', 'sw', 'se', 'rotate'].map((edge) => (
-                <span key={edge} className={edge} onPointerDown={(v) => pointer(v, n, edge)} />
+              ['nw', 'ne', 'sw', 'se', ...(isText(n) ? ['w', 'e', 'n', 's'] : []), 'rotate'].map((edge) => (
+                <span
+                  key={edge}
+                  title={
+                    isText(n) && edge !== 'rotate'
+                      ? t(
+                          edge.length === 2
+                            ? 'Scale text'
+                            : edge === 'e' || edge === 'w'
+                              ? 'Resize text width'
+                              : 'Resize text height',
+                        )
+                      : undefined
+                  }
+                  className={edge}
+                  onPointerDown={(v) => pointer(v, n, edge)}
+                />
               ))}
             <small>
               {Math.round(n.w)} × {Math.round(n.h)}

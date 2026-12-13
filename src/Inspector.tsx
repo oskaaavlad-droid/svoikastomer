@@ -9,6 +9,7 @@ import { convert } from './geometry'
 import { Timeline } from './Timeline'
 import { fonts, fontId } from './media'
 import { useEffect, useRef } from 'react'
+import { TextFill } from './TextFill'
 import { DynamicPanel } from './dynamic/Panel'
 import { isText } from './dynamic/config'
 import {
@@ -271,16 +272,18 @@ export function Inspector({ e, close }: { e: Editor; close: () => void }) {
                     'Times New Roman',
                     ...fonts(e.p).map(fontId),
                   ])}
+                  {num('Font Size', 'size', 1)}
+                  {options(
+                    'weight',
+                    ['300', '400', '500', '540', '600', '700', '800'],
+                    ['Light', 'Regular', 'Medium', 'Medium +', 'Semi Bold', 'Bold', 'Extra Bold'],
+                  )}
+
                   <div className="two">
-                    {options(
-                      'weight',
-                      ['300', '400', '500', '540', '600', '700', '800'],
-                      ['Light', 'Regular', 'Medium', 'Medium +', 'Semi Bold', 'Bold', 'Extra Bold'],
-                    )}
-                    {num('T', 'size', 1)}
                     {num('↕ %', 'line', 1)}
                     {num('A↔', 'tracking')}
                   </div>
+
                   <div className="row format">
                     {[AlignLeft, AlignCenter, AlignRight].map((I, i) => (
                       <Btn
@@ -303,12 +306,13 @@ export function Inspector({ e, close }: { e: Editor; close: () => void }) {
                   </div>
                 </section>
               )}
+              {isText(n) && <TextFill key={n.id + device} e={e} solid={color('color')} />}
               <section>
                 <h3>
                   {t('Fill')}
                   <Btn title="Palette" icon={Plus} run={() => e.open('Libraries')} />
                 </h3>
-                {color(n.text && n.kind !== 'Button' ? 'color' : 'fill')}
+                {color(!isText(n) && n.text ? 'color' : 'fill')}
               </section>
               {(['Heading', 'Text', 'Button', 'Paragraph', 'Input', 'Link', 'Icon'].includes(n.kind) ||
                 n.text) && (
@@ -321,7 +325,7 @@ export function Inspector({ e, close }: { e: Editor; close: () => void }) {
                       if (v.target.value !== e.activeText(n)) change({ text: v.target.value })
                     }}
                   />
-                  {n.kind === 'Button' && color('color')}
+
                   <Field label="Link" value={n.href} on={(v) => change({ href: v })} />
                   <select
                     aria-label={t('Internal page')}

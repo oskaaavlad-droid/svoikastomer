@@ -1,8 +1,9 @@
+import { SavedGradients } from './TextFill'
 import { t } from './locales'
 import { promptText } from './ask'
 import { Plus, RefreshCw, Unlink } from 'lucide-react'
 import { Btn } from './ui'
-import { uid, flat, type Preset, type Style } from './model'
+import { style, uid, flat, type Preset, type Style } from './model'
 import { updateToken, bind, capture } from './tokens'
 import type { Editor } from './editor'
 import { useState } from 'react'
@@ -13,7 +14,10 @@ export function Libraries({ e, q }: { e: Editor; q: string }) {
     edit((_, l) =>
       flat(l)
         .filter((a) => !a.locked && e.ids.includes(a.id))
-        .forEach((a) => bind(a, device, id, values)),
+        .forEach((a) => {
+          if (values.color) style(a, device, { textFill: null })
+          bind(a, device, id, values)
+        }),
     )
   const match = (v: string) => v.toLowerCase().includes(q.toLowerCase())
   return (
@@ -67,6 +71,7 @@ export function Libraries({ e, q }: { e: Editor; q: string }) {
             </div>
           ),
       )}
+      <SavedGradients e={e} q={q} />
       {(['Typography', 'Appearance', 'Spacing'] as const).map((type) => (
         <div key={type}>
           <h3>

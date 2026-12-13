@@ -131,7 +131,8 @@ export function Field({
         onBlur={(e) => {
           const v = e.target.value
           if (v !== String(value) && e.target.validity.valid && (!num || v)) on(v)
-          else e.target.value = String(value)
+          // A clamped edit can keep the same key and therefore the same DOM input.
+          e.target.value = String(value)
         }}
       />
     </label>

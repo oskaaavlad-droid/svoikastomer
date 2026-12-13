@@ -1,3 +1,5 @@
+import { isText } from './dynamic/config'
+import { textHeight, fitChange } from './textFit'
 import { routeName } from './paths'
 import { confirmAction } from './ask'
 import { ordered } from './geometry'
@@ -118,8 +120,8 @@ export function useEditor(initial: Project) {
   function patch(s: Partial<Style>, target = ids) {
     edit((_, l) =>
       flat(l)
-        .filter((a) => target.includes(a.id) && !a.locked)
-        .forEach((a) => style(a, device, s)),
+        .filter((a) => target.includes(a.id) && !a.locked && (!('textFill' in s) || isText(a)))
+        .forEach((a) => style(a, device, fitChange(view(a, device), s))),
     )
   }
   function change(s: Partial<Layer>, id = raw?.id) {
@@ -133,6 +135,11 @@ export function useEditor(initial: Project) {
         s = { ...s, text: d.items.find((v) => v.id === d.initial)!.text }
       }
       Object.assign(a, s)
+      if (s.text !== undefined && isText(a)) {
+        const node = view(a, device),
+          min = textHeight(node)
+        if (node.h < min) style(a, device, { h: min })
+      }
     })
   }
   function add(k: string, point?: { x: number; y: number; container?: string }, item?: Layer) {

@@ -12,7 +12,8 @@
     "samples": "node --experimental-strip-types tests/samples.mjs",
     "test:fidelity": "node --experimental-strip-types tests/fidelity.mjs",
     "test:dynamic": "node --experimental-strip-types tests/dynamic.mjs",
-    "build:pages": "tsc --noEmit && node scripts/pages.mjs"
+    "build:pages": "tsc --noEmit && node scripts/pages.mjs",
+    "test:typography": "node --experimental-strip-types tests/typography.mjs"
   },
   "repository": {
     "type": "git",

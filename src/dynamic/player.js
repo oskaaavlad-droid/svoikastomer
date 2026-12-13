@@ -21,9 +21,11 @@ export function playText(host, config, pinned, demo = false) {
     'display:inline-grid;vertical-align:baseline;max-width:100%;grid-template-columns:minmax(0,1fr)'
   const root = d.imported?.kind === 'CSS' ? host.shadowRoot || host.attachShadow({ mode: 'open' }) : host
   root.replaceChildren(box)
+  const ink =
+    ';background-image:var(--ubb-ink,none);background-clip:text;-webkit-background-clip:text;-webkit-text-fill-color:var(--ubb-face,currentColor)'
   function phrase(text) {
     const el = document.createElement('span')
-    el.style.cssText = 'grid-area:1/1;min-width:0;white-space:inherit'
+    el.style.cssText = 'grid-area:1/1;min-width:0;white-space:inherit' + ink
     el.textContent = text
     box.append(el)
     return el
@@ -35,13 +37,24 @@ export function playText(host, config, pinned, demo = false) {
   function parts(el, words) {
     const values = words ? el.textContent.split(/(\s+)/) : split(el.textContent)
     el.replaceChildren()
-    return values.map((v) => {
+    el.style.backgroundImage = 'none'
+    const pieces = values.map((v) => {
       const part = document.createElement('span')
       part.textContent = v
-      part.style.cssText = 'display:inline-block;white-space:pre'
+      part.style.cssText = 'display:inline-block;white-space:pre' + ink
       el.append(part)
       return part
     })
+    // Keep one continuous gradient while letters animate independently.
+    if (getComputedStyle(el).getPropertyValue('--ubb-ink').trim().endsWith(')')) {
+      const size = el.offsetWidth + 'px ' + el.offsetHeight + 'px'
+      const offsets = pieces.map((a) => `${el.offsetLeft - a.offsetLeft}px ${el.offsetTop - a.offsetTop}px`)
+      pieces.forEach((a, i) => {
+        a.style.backgroundSize = size
+        a.style.backgroundPosition = offsets[i]
+      })
+    }
+    return pieces
   }
   let current = phrase(items.find((a) => a.id === pinned)?.text ?? items[index].text)
   function animate(el, frames, time = d.duration, wait = 0) {

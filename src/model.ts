@@ -1,3 +1,4 @@
+import { validateInk, type Ink, type SavedInk } from './ink.ts'
 import { validateDynamic, type Dynamic } from './dynamic/config.ts'
 import type { SourceTree } from './exchange/types'
 export const devices = { Desktop: 1200, Laptop: 1024, Tablet: 768, Mobile: 390 }
@@ -5,6 +6,7 @@ export type Device = keyof typeof devices
 export type KeyPoint = { at: number; x: number; y: number; scale: number; rotation: number; opacity: number }
 export type Guide = { axis: 'x' | 'y'; at: number; device: Device }
 export type Style = {
+  textFill?: Ink | null
   edgePadding?: string
   edgeMargin?: string
   gridTracks?: string
@@ -128,6 +130,7 @@ export type Page = {
   layers: Layer[]
 }
 export type Project = {
+  gradients?: SavedInk[]
   fidelity?: boolean
   source?: SourceTree
   version: 2
@@ -373,6 +376,13 @@ export function migrate(
     )
       throw Error('Invalid guide')
   }
+  if (p.gradients !== undefined) {
+    if (!Array.isArray(p.gradients)) throw Error('Invalid text gradient')
+    for (const g of p.gradients) {
+      if (!g || typeof g.name !== 'string') throw Error('Invalid text gradient')
+      validateInk(g.ink)
+    }
+  }
   for (const s of p.styles) {
     unique(s.id)
     if (typeof s.name !== 'string' || !['Typography', 'Appearance', 'Spacing'].includes(s.type))
@@ -420,6 +430,10 @@ export function migrate(
         throw Error('Invalid keyframes')
       for (const obj of [n, ...Object.values(n.overrides)]) {
         for (const [k, v] of Object.entries(obj)) {
+          if (k === 'textFill') {
+            if (v !== null) validateInk(v as Ink)
+            continue
+          }
           if (!Object.hasOwn(defaults, k)) {
             if (obj !== n) throw Error('Invalid override')
             continue

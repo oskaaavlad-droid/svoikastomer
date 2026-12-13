@@ -45,7 +45,10 @@ try {
   assert.equal(await get('X'), 64 + Math.round(60 / scale))
   await drag('.se', 30, 12)
   assert.equal(await get('W'), 415 + Math.round(30 / scale))
+  const scaledSize = Math.round(((128 * (415 + Math.round(30 / scale))) / 415) * 100) / 100
+  assert.equal(await get('Font Size'), scaledSize)
   await click('Undo')
+  assert.equal(await get('Font Size'), 128)
   assert.equal(await get('W'), 415)
   await click('Redo')
   assert.notEqual(await get('W'), 415)
@@ -191,14 +194,17 @@ try {
     await page.waitForFunction(() => document.querySelector('model-viewer')?.loaded, null, { timeout: 12000 })
   }
   assert.ok(await page.evaluate(() => [...document.images].every((i) => i.naturalWidth > 0)))
-  assert.equal(await page.locator('h1').evaluate((n) => getComputedStyle(n).fontSize), '128px')
+  assert.equal(await page.locator('h1').evaluate((n) => getComputedStyle(n).fontSize), scaledSize + 'px')
   assert.ok(
     await page.evaluate(() =>
       [...document.querySelectorAll('div')].some((n) => getComputedStyle(n).animationName === 'Fade'),
     ),
   )
   await page.setViewportSize({ width: 390, height: 780 })
-  assert.equal(await page.locator('h1').evaluate((n) => getComputedStyle(n).fontSize), '41.6px')
+  assert.equal(
+    await page.locator('h1').evaluate((n) => getComputedStyle(n).fontSize),
+    Math.round(((scaledSize * 390) / 1200) * 100) / 100 + 'px',
+  )
   await page.goto('file://' + join(dir, 'pages/new-page.html'))
   assert.equal(await page.locator('form').getAttribute('method'), 'post')
   assert.equal(await page.locator('form').getAttribute('action'), 'https://example.invalid/submit')

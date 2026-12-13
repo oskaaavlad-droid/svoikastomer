@@ -1,4 +1,5 @@
-import { type Layer, type Device, type Guide, devices, view, style } from './model.ts'
+import { isText } from './dynamic/config.ts'
+import { type Layer, type Style, type Device, type Guide, devices, view, style } from './model.ts'
 export function snap(
   start: number,
   size: number,
@@ -57,17 +58,41 @@ export function convert(list: Layer[], id: string) {
     for (const d of Object.keys(devices) as Device[]) style(n, d, { x: 0, w: devices[d] })
   }
 }
-export function resize(b: Layer, edge: string, dx: number, dy: number) {
+export function resize(b: Layer, edge: string, dx: number, dy: number, measure?: (n: Layer) => number) {
   const rad = (b.angle * Math.PI) / 180,
     c = Math.cos(rad),
     s = Math.sin(rad),
     sx = edge.includes('w') ? -1 : 1,
     sy = edge.includes('n') ? -1 : 1
-  const w = Math.max(4, Math.round(b.w + sx * (dx * c + dy * s))),
-    h = Math.max(4, Math.round(b.h + sy * (dy * c - dx * s)))
+  const u = sx * (dx * c + dy * s),
+    v = sy * (dy * c - dx * s)
+  const horizontal = /[ew]/.test(edge),
+    vertical = /[ns]/.test(edge)
+  let w = horizontal ? Math.max(4, Math.round(b.w + u)) : b.w,
+    h = vertical ? Math.max(4, Math.round(b.h + v)) : b.h
+  const attrs: Partial<Style> = {}
+  if (isText(b)) {
+    if (horizontal) Object.assign(attrs, { sizing: 'Fixed', minWidth: 0, maxWidth: 0 })
+    if (horizontal && vertical) {
+      // Width drives typical horizontal drags. Blend into height for a mostly vertical drag.
+      const blend = Math.max(0, 1 - Math.abs(u) / Math.max(1, Math.abs(v)))
+      const scale = Math.max(
+        1 / Math.max(1, b.size),
+        4 / Math.max(1, b.w),
+        4 / Math.max(1, b.h),
+        1 + ((1 - blend) * u) / Math.max(1, b.w) + (blend * v) / Math.max(1, b.h),
+      )
+      w = Math.round(b.w * scale)
+      h = Math.round(b.h * scale)
+      attrs.size = Math.max(1, Math.round(b.size * scale * 100) / 100)
+      attrs.tracking = Math.round(b.tracking * scale * 100) / 100
+    }
+    if (measure) h = Math.max(h, measure({ ...b, ...attrs, w, h }))
+  }
   const dw = (w - b.w) / 2,
     dh = (h - b.h) / 2
   return {
+    ...attrs,
     w,
     h,
     x: Math.round(b.x + dw * (sx * c - 1) - sy * dh * s),
