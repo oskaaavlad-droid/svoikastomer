@@ -1,0 +1,169 @@
+.dynamicPanel {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--line);
+}
+.dynamicPanel label:not(.field) {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.dynamicPanel input[type='checkbox'] {
+  accent-color: var(--purple);
+  width: 16px;
+  min-height: 16px;
+}
+.dynamicPanel .phrase {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 6px;
+}
+.dynamicPanel .picked {
+  border-color: #a88aff;
+  background: #f8f6ff;
+}
+.dynamicPanel .phrase textarea {
+  height: 48px;
+  min-height: 40px;
+  width: 100%;
+  margin: 5px 0;
+}
+.phrase .row button {
+  padding: 4px;
+  min-height: 24px;
+}
+.phrase .row button:first-child {
+  cursor: grab;
+}
+.dynamicPanel .effectPick {
+  background: #f0ebff;
+  color: #6031d9;
+  white-space: normal;
+}
+.dynamicPanel small {
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+.dynamicPanel button.primary {
+  background: var(--purple);
+  color: white;
+}
+dialog.textLibrary[open] {
+  width: min(840px, 92vw);
+  max-height: 86vh;
+  padding: 20px;
+  overflow: auto;
+}
+.effectGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 10px;
+}
+.effectGrid button {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  text-align: left;
+  justify-content: flex-start;
+  padding: 12px;
+  white-space: normal;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+.effectGrid button > div {
+  display: grid;
+  place-content: center;
+  height: 62px;
+  overflow: hidden;
+  background: #ece7ff;
+  border-radius: 8px;
+  font-size: 25px;
+  font-weight: 650;
+  color: #5d31db;
+}
+.effectGrid button small {
+  line-height: 1.4;
+}
+.effectGrid button:hover {
+  border-color: var(--purple);
+}
+.menu {
+  max-height: 85vh;
+  overflow: auto;
+}
+.effectGrid article {
+  display: flex;
+  position: relative;
+  min-width: 0;
+}
+.effectGrid article > button:first-child {
+  flex: 1;
+}
+.effectGrid article > button:last-child {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  min-height: 24px;
+  padding: 5px;
+  border-radius: 50%;
+  background: white;
+  color: #5b37c5;
+}
+.effectTiming {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  flex-wrap: wrap;
+  padding: 6px 0;
+}
+.effectTiming label {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+.effectTiming input[type='number'] {
+  max-width: 80px;
+}
+.effectTiming input[type='checkbox'] {
+  width: 16px;
+}
+.textLibrary header {
+  flex-shrink: 0;
+}
+.effectTiming .field {
+  width: auto;
+  flex: 1;
+  justify-content: space-between;
+}
+.effectTiming label:last-child {
+  white-space: nowrap;
+}
+.effectGrid b {
+  font-size: 13px;
+  line-height: 1.3;
+}
+.effectGrid small {
+  color: #69687a;
+  font-size: 11px;
+}
+.effectGrid button:first-child {
+  min-width: 0;
+}
+.textLibrary .effectGrid {
+  overflow-y: auto;
+  min-height: 0;
+  grid-template-columns: repeat(auto-fit, minmax(165px, 1fr));
+}
+.textLibrary .effectGrid button > div {
+  height: 53px;
+}
+.textLibrary .effectGrid article > button:first-child {
+  padding: 9px 10px;
+  gap: 5px;
+}
+.textLibrary .effectGrid article > button:last-child {
+  right: 13px;
+  top: 12px;
+}
