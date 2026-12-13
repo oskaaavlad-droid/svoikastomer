@@ -1,0 +1,202 @@
+.ub {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  border-radius: inherit;
+  overflow: auto;
+  white-space: normal;
+}
+.board .ub {
+  pointer-events: none;
+}
+.ub button,
+.ub select,
+.ub summary {
+  font: inherit;
+  letter-spacing: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  cursor: pointer;
+  min-height: 0;
+  padding: 0;
+}
+.ub button {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.ub img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.ub-ImageGallery {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  gap: 0.4em;
+}
+.ub-ImageGallery button {
+  min-width: 0;
+  overflow: hidden;
+}
+.ub dialog {
+  margin: auto;
+  padding: 2em;
+  background: white;
+  border-radius: 16px;
+  border: none;
+  color: #17171b;
+  width: min(90vw, 640px);
+  font:
+    20px/1.5 Inter,
+    Arial;
+}
+.ub dialog::backdrop {
+  background: #121017aa;
+}
+.ub dialog [data-close] {
+  position: absolute;
+  right: 0;
+  top: 0;
+  width: 2em;
+  height: 2em;
+  font-size: 1em;
+}
+.ub-ImageGallery dialog img {
+  object-fit: contain;
+  max-height: 72vh;
+}
+.ub-Carousel,
+.ub-ImageGallery,
+.ub-Marquee,
+.ub-InteractiveCard {
+  overflow: hidden;
+}
+.ub [data-slide] {
+  height: 100%;
+}
+.ub-Carousel button {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  border-radius: 50%;
+  background: #fff;
+  color: #16171d;
+  width: 1.6em;
+  height: 1.6em;
+  font-size: 1.4em;
+  left: 0.6em;
+}
+.ub-Carousel button:last-child {
+  left: auto;
+  right: 0.6em;
+}
+.ub-Tabs,
+.ub-Accordion {
+  padding: 1em;
+}
+.ub [role='tablist'] {
+  display: flex;
+  gap: 0.4em;
+  flex-wrap: wrap;
+}
+.ub [role='tab'] {
+  width: auto;
+  padding: 0.5em 0.7em;
+  border-radius: 2em;
+}
+.ub [aria-selected='true'] {
+  background: #17171c;
+  color: #fff;
+}
+.ub [role='tabpanel'],
+.ub details {
+  padding: 1em 0.4em;
+  border-bottom: 1px solid #8884;
+}
+.ub details p {
+  font: inherit;
+  color: inherit;
+  opacity: 0.8;
+  margin: 0.6em 0;
+}
+.ub select {
+  width: 100%;
+  height: 100%;
+  padding: 0 0.75em;
+}
+.ub-InteractiveCard span {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 1em;
+  transition: opacity 0.3s;
+}
+.ub-InteractiveCard span + span,
+.ub-InteractiveCard :is(button:hover, [aria-expanded='true']) span:first-child {
+  opacity: 0;
+}
+.ub-InteractiveCard :is(button:hover, [aria-expanded='true']) span + span {
+  opacity: 1;
+}
+.ub-Counter,
+.ub-ProgressBar,
+.ub-Marquee {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 0.3em;
+}
+.ub-Counter small {
+  font-size: 0.32em;
+}
+.ub-ProgressBar progress {
+  width: 85%;
+  accent-color: currentColor;
+}
+.ub-Marquee {
+  align-items: start;
+}
+.ub-Marquee div {
+  white-space: nowrap;
+  animation: ubTicker linear infinite;
+}
+.board .ub-Marquee div {
+  animation: none;
+}
+@keyframes ubTicker {
+  to {
+    transform: translateX(-50%);
+  }
+}
+.ub [hidden] {
+  display: none !important;
+}
+.ub-bg {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  object-fit: cover;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.ub [data-object],
+.node > img,
+.node > video {
+  border-radius: inherit;
+}
+.board .node input {
+  font: inherit;
+  color: inherit;
+  height: 100%;
+  width: 100%;
+  padding: 0 0.5em;
+  background: none;
+}

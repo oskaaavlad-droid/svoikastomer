@@ -1,0 +1,339 @@
+dialog.exchange {
+  width: min(1020px, 96vw);
+  height: min(750px, 94dvh);
+  padding: 0;
+  gap: 0;
+  border-radius: 17px;
+  overflow: hidden;
+}
+dialog.exchange > header {
+  height: 64px;
+  padding: 0 24px;
+  border-bottom: 1px solid var(--line);
+  font-weight: 680;
+  letter-spacing: -0.25px;
+  gap: 10px;
+}
+dialog.exchange > header > svg {
+  color: var(--purple);
+  width: 23px;
+  height: 23px;
+}
+.converterBody {
+  display: flex;
+  min-height: 0;
+  flex: 1;
+}
+.wizardNav {
+  background: #f9f9fc;
+  border-right: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 26px 18px;
+  width: 226px;
+  flex-shrink: 0;
+  overflow: auto;
+}
+.wizardNav > strong,
+.wizardScroll > small {
+  font-size: 10px;
+  letter-spacing: 1.4px;
+  font-weight: 700;
+  color: var(--muted);
+}
+.wizardNav > strong {
+  padding: 0 12px 15px;
+}
+.wizardNav > div {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--muted);
+  font-weight: 500;
+  padding: 9px 11px;
+  border-radius: 9px;
+}
+.wizardNav span {
+  width: 25px;
+  height: 25px;
+  background: white;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+  display: grid;
+  place-items: center;
+  font-size: 11px;
+}
+.wizardNav .now {
+  color: var(--purple);
+  background: var(--selected);
+  font-weight: 620;
+}
+.wizardNav .now span {
+  background: var(--purple);
+  color: white;
+  border: none;
+}
+.wizardNav .done span {
+  color: #178068;
+  background: #e0f6ef;
+  border: none;
+}
+.wizardNav p {
+  padding: 0 10px;
+  font-size: 12px;
+}
+.wizardNav p svg {
+  vertical-align: middle;
+  margin-right: 6px;
+}
+.wizardMain {
+  min-width: 0;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+.wizardScroll {
+  padding: 36px 44px;
+  overflow: auto;
+  flex: 1;
+}
+.wizardScroll > small {
+  color: var(--purple);
+}
+.wizardScroll h2 {
+  margin: 10px 0 8px;
+  font-size: 27px;
+  font-weight: 645;
+  letter-spacing: -1px;
+}
+.wizardScroll > p {
+  max-width: 530px;
+  margin: 0 0 22px;
+  line-height: 1.65;
+}
+.dropzone {
+  text-align: center;
+  background: linear-gradient(155deg, #fbfaff, #f5f4ff);
+  border: 1.5px dashed #b7a6f4;
+  border-radius: 16px;
+  min-height: 320px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 10px;
+  padding: 25px;
+  margin: 30px 0 18px;
+}
+.dropzone.over {
+  background: var(--selected);
+}
+.dropzone h3 {
+  font-size: 19px;
+  letter-spacing: -0.5px;
+  overflow-wrap: anywhere;
+}
+.dropzone p {
+  margin: 0 0 12px;
+}
+.fileIcon {
+  display: grid;
+  place-items: center;
+  width: 74px;
+  height: 74px;
+  background: white;
+  border-radius: 20px;
+  box-shadow: 0 6px 22px #5d41be15;
+  border: 1px solid #e6defc;
+  color: var(--purple);
+  margin-bottom: 12px;
+}
+.fileIcon svg,
+.processing svg {
+  width: 36px;
+  height: 36px;
+}
+.converterBody button {
+  white-space: nowrap;
+  min-height: 36px;
+}
+.converterBody button:not(.primary):not(.active) {
+  background: white;
+  border: 1px solid var(--line);
+}
+.converterBody button:not(.primary):hover {
+  background: var(--selected);
+}
+.dropzone button {
+  margin: 0;
+  padding: 11px 18px;
+}
+.dropzone .row,
+.previewbar,
+.wizardFoot {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.wizardScroll > .limits {
+  font-size: 12px;
+  margin: auto;
+  text-align: center;
+}
+.wizardFoot {
+  padding: 15px 25px;
+  border-top: 1px solid var(--line);
+}
+.stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  margin: 20px 0;
+}
+.stats div {
+  padding: 16px;
+  background: var(--soft);
+  border-radius: 10px;
+  color: var(--muted);
+  font-size: 12px;
+}
+.stats strong {
+  font-size: 22px;
+  color: #282637;
+  display: block;
+  margin-bottom: 6px;
+}
+.reportTabs {
+  display: flex;
+  gap: 5px;
+  flex-wrap: wrap;
+}
+.reportTabs button {
+  font-size: 12px;
+  min-height: 28px;
+}
+.reportRows,
+.repair {
+  margin: 16px 0;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  overflow: auto;
+  max-height: 260px;
+  user-select: text;
+}
+.reportRows > div,
+.reportRows p,
+.repair {
+  padding: 12px 15px;
+  overflow-wrap: anywhere;
+  font-size: 12px;
+}
+.reportRows > div + div {
+  border-top: 1px solid var(--line);
+}
+.issue {
+  color: #a54127;
+  background: #fff1ed;
+  padding: 10px;
+  border-radius: 8px;
+  overflow-wrap: anywhere;
+}
+.previewbar {
+  margin: 16px 0;
+}
+.sample {
+  height: 350px;
+  border: 1px solid var(--line);
+  max-width: 100%;
+  margin: 0 auto 14px;
+  overflow: hidden;
+  border-radius: 10px;
+}
+.sample iframe {
+  height: 100%;
+  width: 100%;
+}
+.wizardSettings label {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin: 18px 0;
+  white-space: nowrap;
+}
+.wizardSettings input[type='checkbox'] {
+  width: 17px;
+  min-height: 18px;
+  accent-color: var(--purple);
+}
+.processing {
+  padding: 90px 0;
+  display: grid;
+  gap: 20px;
+  justify-items: center;
+  color: var(--purple);
+}
+.processing progress {
+  accent-color: var(--purple);
+}
+.converterBody input[hidden] {
+  display: none;
+}
+@media (max-width: 760px) {
+  .wizardNav {
+    display: none;
+  }
+  .wizardScroll {
+    padding: 22px;
+  }
+  .dropzone .row {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  .stats {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+.sources button {
+  justify-content: flex-start;
+  text-align: left;
+  overflow-wrap: anywhere;
+  white-space: normal !important;
+  font-size: 12px;
+  height: auto;
+  flex-shrink: 0;
+}
+.sources input {
+  background: white;
+  border: 1px solid var(--line);
+  margin-bottom: 10px;
+}
+.codeView {
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.codeView textarea {
+  background: #20202c;
+  color: #f3f2fa;
+  flex: 1;
+  resize: none;
+  min-height: 260px;
+  padding: 18px;
+  font: 13px/1.65 monospace;
+  tab-size: 2;
+  white-space: pre;
+  overflow: auto;
+  user-select: text;
+}
+.codeView small {
+  line-height: 1.55;
+  color: var(--muted);
+}
+.codeView .reportRows {
+  max-height: none;
+}
+.codeView iframe {
+  border: 1px solid var(--line);
+}
