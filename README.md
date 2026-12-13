@@ -2,6 +2,8 @@
 
 ## UBILART Builder
 
+**REG.RU / ISPmanager:** [установка на builder.ubilart.ru и перенос проектов](README_DEPLOY.md). Сборка для корня домена — `npm run build`, а не `npm run build:pages`.
+
 Локальный визуальный редактор для настольного браузера. Node.js 22.13+ и npm. Серверная часть, учётные записи и ключи API не нужны.
 
 ```sh
