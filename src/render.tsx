@@ -1,3 +1,5 @@
+import { inkStyle } from './ink'
+import { isText } from './dynamic/config'
 import { t } from './locales'
 import { ordered } from './geometry'
 import './widgets.css'
@@ -25,6 +27,8 @@ export function css(n: Layer, flow = false): CSSProperties {
       ? `linear-gradient(${n.gradientAngle}deg, ${n.fill}, ${n.gradient})`
       : undefined,
     height: n.h,
+    minHeight: isText(n) && !n.children.length ? 'min-content' : undefined,
+    overflowWrap: isText(n) ? 'anywhere' : undefined,
     order: n.order,
     transform: n.angle ? `rotate(${n.angle}deg)` : undefined,
     display: n.hidden
@@ -143,6 +147,10 @@ export function Content({ n, p, src = n.src }: { p: Project; n: Layer; src?: str
       name={n.fieldName ?? 'email'}
       placeholder={t(n.text)}
     />
+  ) : n.textFill ? (
+    <span className="ubb-ink" style={inkStyle(n.textFill)}>
+      {n.text}
+    </span>
   ) : (
     n.text
   )

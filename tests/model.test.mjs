@@ -162,3 +162,40 @@ test('integration operations add templates, motion and device styles', () => {
   assert.equal(view(doc.pages[0].layers[0], 'Tablet').w, 111)
   assert.equal(a.effect, 'None')
 })
+test('Text resize preserves the opposite corner and scales typography only at corners', () => {
+  const n = layer('Heading', 50, 60, 300, 100, { size: 40, tracking: 2 })
+  for (const edge of ['se', 'sw', 'ne', 'nw']) {
+    const r = resize(n, edge, edge.includes('w') ? -150 : 150, edge.includes('n') ? -50 : 50)
+    assert.equal(r.w, 450)
+    assert.equal(r.h, 150)
+    assert.equal(r.size, 60)
+    assert.equal(r.tracking, 3)
+    assert.equal(r.x, edge.includes('w') ? -100 : 50)
+    assert.equal(r.y, edge.includes('n') ? 10 : 60)
+  }
+  const width = resize(n, 'w', 25, 50)
+  assert.equal(width.w, 275)
+  assert.equal(width.x, 75)
+  assert.equal(width.size, undefined)
+  assert.equal(width.h, 100)
+  const height = resize(n, 'n', 200, 80, () => 72)
+  assert.equal(height.h, 72)
+  assert.equal(height.y, 88)
+  assert.equal(height.w, 300)
+})
+test('Gradient validation rejects invalid stops and unsafe CSS, including overrides and library', async () => {
+  const { presets } = await import('../src/ink.ts')
+  const n = layer('Text', 0, 0),
+    p = project('Ink', [n])
+  n.textFill = presets[0].ink
+  assert.equal(migrate(p), p)
+  const bad = {
+    ...n.textFill,
+    stops: [{ color: 'url(test)', position: 0, opacity: 50 }, n.textFill.stops[1]],
+  }
+  style(n, 'Mobile', { textFill: bad })
+  assert.throws(() => migrate(p), /Invalid text gradient/)
+  style(n, 'Mobile', { textFill: null })
+  p.gradients = [{ name: 'Bad', ink: bad }]
+  assert.throws(() => migrate(p), /Invalid text gradient/)
+})

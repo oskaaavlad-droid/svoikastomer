@@ -1,3 +1,5 @@
+import { isText } from './dynamic/config'
+import { fitChange } from './textFit'
 import { routeName, basePath } from './paths'
 import { t, language, setLanguage } from './locales'
 import { fontCss } from './media'
@@ -43,6 +45,15 @@ export function App({ initial }: { initial: Project }) {
         return
       }
       if (modal || /INPUT|TEXTAREA|SELECT/.test((v.target as HTMLElement).tagName)) return
+      if ((v.ctrlKey || v.metaKey) && v.shiftKey && ['Period', 'Comma'].includes(v.code) && isText(e.n)) {
+        v.preventDefault()
+        e.commit(
+          transformLayers(e.p, e.page.id, e.ids, e.device, (b) =>
+            isText(b) ? fitChange(b, { size: Math.max(1, b.size + (v.code === 'Period' ? 1 : -1)) }) : {},
+          ),
+        )
+        return
+      }
       if (v.key.startsWith('Arrow') && e.n) {
         v.preventDefault()
         const amount = v.shiftKey ? 10 : 1

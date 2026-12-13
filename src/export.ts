@@ -1,4 +1,5 @@
 import { imagePath, sampleImage, basePath } from './paths'
+import { inkCSS, gradient } from './ink'
 import { textHTML, textRuntime } from './dynamic/output'
 import { initialMotion, motion } from './motion'
 import { widgetHTML } from './widgets'
@@ -33,6 +34,7 @@ const base =
   initialMotion
 export const script = runtime + textRuntime
 function rules(pg: Page, p: Project) {
+  const previousInk = new Map<string, string>()
   const previous = new Map<string, Record<string, unknown>>()
   const all = new Map(flat(pg.layers).map((a, i) => [a.id, i]))
   return (Object.keys(devices) as Device[])
@@ -70,6 +72,12 @@ function rules(pg: Page, p: Project) {
           if (styles) result += selector + '{' + styles + '}\n'
           if (n.src || n.background || Object.values(n.overrides).some((o) => o.background))
             result += `${selector}>img,${selector}>video{object-fit:${['cover', 'contain', 'fill', 'scale-down'].includes(n.fit) ? n.fit : 'cover'};border-radius:inherit}${selector}>.ub-bg[data-image]{display:none}${selector}>.ub-bg[data-image~="${d}"]{display:block}\n`
+          const ink = n.textFill ? gradient(n.textFill) : 'none'
+          if (ink !== (previousInk.get(n.id) ?? 'none')) {
+            const paint = n.textFill
+            result += `${selector}>.ubb-ink{${paint ? inkCSS(paint) : 'background-image:none;color:inherit;-webkit-text-fill-color:currentColor'}}${selector}>[data-ubb-text]{--ubb-ink:${ink};--ubb-face:${paint ? 'transparent' : 'currentColor'}}\n`
+            previousInk.set(n.id, ink)
+          }
           if (!i) result += motion(n, selector, delay) + '\n'
           delay += Number(n.stagger ?? 0)
           walk(
@@ -147,7 +155,9 @@ export function site(p: Project, pg: Page, preview = true, files = new Map<strin
             ? `<input type="${esc(n.inputType ?? 'email')}" ${n.required === false ? '' : 'required'} name="${esc(n.fieldName ?? 'email')}" placeholder="${esc(n.text)}">`
             : n.dynamic?.enabled && !n.dynamic.imported?.original
               ? textHTML(n.dynamic)
-              : esc(n.text)
+              : n.textFill || Object.values(n.overrides).some((s) => s.textFill)
+                ? `<span class="ubb-ink">${esc(n.text)}</span>`
+                : esc(n.text)
     const backgrounds = new Map<string, Device[]>()
     for (const d of Object.keys(devices) as Device[]) {
       const key = view(n, d).background
